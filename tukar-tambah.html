@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tukar Tambah iPhone — iPhone YKC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section><div class="wrap">
+  <h1 style="font-size:46px;margin:0 0 6px">Tukar Tambah iPhone</h1>
+  <p class="muted">Isi data iPhone lama Anda untuk mendapat estimasi.</p>
+  <div class="split" style="align-items:start;margin-top:30px;gap:28px">
+    <form class="panel" id="tt" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <label>Model iPhone<select name="model" required><option value="">Pilih model</option></select></label>
+      <label>Storage<select name="storage" required><option value="">Pilih storage</option></select></label>
+      <label>Kondisi fisik<select name="condition"></select></label>
+      <label>Kesehatan baterai (%)<input name="battery" type="number" min="50" max="100" placeholder="contoh: 85"></label>
+      <label>Kelengkapan<select name="set"></select></label>
+      <label>Nomor WhatsApp<input name="phone" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+      <label style="grid-column:1/-1">Mau tukar ke iPhone apa?<select name="target"><option value="">Pilih iPhone tujuan</option></select></label>
+    </form>
+    <div class="panel">
+      <p class="muted" style="margin:0;font-size:13px">Estimasi harga iPhone lama</p>
+      <p class="big" id="est" style="font-size:44px">–</p>
+      <p class="muted" style="font-size:13px">Estimasi awal, harga final setelah pengecekan fisik di toko.</p>
+      <hr>
+      <div class="kv"><span>iPhone tujuan</span><span id="tp">–</span></div>
+      <div class="kv"><b>Tambah bayar</b><b id="diff">–</b></div>
+      <a class="btn pri block" id="send" style="margin-top:16px">Kirim ke WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+"use strict";
+const f = $("#tt"), F = C.tradeInFactors;
+Object.keys(C.tradeIn).forEach((m) => f.model.add(new Option(m, m)));
+Object.keys(F.storage).forEach((m) => f.storage.add(new Option(m, m)));
+Object.keys(F.condition).forEach((m) => f.condition.add(new Option(m, m)));
+Object.keys(F.set).forEach((m) => f.set.add(new Option(m, m)));
+C.units.forEach((u) => f.target.add(new Option(`${unitTitle(u)} · Grade ${u.grade} · ${rp(u.price)}`, u.id)));
+const pre = new URLSearchParams(location.search).get("target"); if (pre) f.target.value = pre;
+
+function calc() {
+  const d = Object.fromEntries(new FormData(f));
+  const est = tradeInEstimate(d);
+  const u = C.units.find((x) => x.id === d.target);
+  $("#est").textContent = est ? rp(est) : "–";
+  $("#tp").textContent = u ? rp(u.price) : "–";
+  $("#diff").textContent = est && u ? rp(Math.max(u.price - est, 0)) : "–";
+  const msg = [`Halo ${C.store.name}, saya mau tukar tambah.`, `iPhone lama: ${d.model || "-"} ${d.storage || ""}`, `Kondisi: ${d.condition}, baterai ${d.battery || "-"}%, ${d.set}`,
+    u ? `Tujuan: ${unitTitle(u)} Grade ${u.grade}` : "", est ? `Estimasi web: ${rp(est)}` : "", d.phone ? `No. saya: ${d.phone}` : ""].filter(Boolean).join("\n");
+  $("#send").href = waLink(msg);
+}
+f.addEventListener("input", calc); calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone YKC — iPhone Second Bergaransi, Cicilan & Tukar Tambah</title>
+<meta name="description" content="iPhone second mulus, jelas, bergaransi. Setiap unit dicek dan diberi grade. Bisa cicil, tukar tambah, COD.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="badge" id="promo"></span>
+    <h1>iPhone second<br>mulus, <em>jelas,<br>bergaransi.</em></h1>
+    <p class="lead">Setiap unit dicek dan diberi grade. Bisa cicil, bisa tukar tambah, tanya langsung via WhatsApp.</p>
+    <div class="row"><a class="btn pri" href="#katalog">Lihat iPhone Second</a><a class="btn" href="tukar-tambah.html">Hitung Tukar Tambah</a></div>
+    <div class="row"><span class="chip">Garansi toko</span><span class="chip">Cicilan</span><span class="chip">COD &amp; kirim</span></div>
+  </div>
+  <div class="phone-wrap"><div class="phone">Foto iPhone</div>
+    <div class="float f1">Kondisi<b>Grade A/B/C</b></div>
+    <div class="float f2">Kesehatan baterai<b>% terverifikasi</b></div></div>
+</div></section>
+
+<div class="trust"><div class="wrap" id="trust"></div></div>
+
+<section><div class="wrap"><h2>Belanja per kategori</h2><div class="cats" id="cats"></div>
+  <div class="panel" style="margin-top:56px"><h3 style="margin:0;font-size:20px">Cari iPhone sesuai budget</h3>
+    <form class="finder" id="finder">
+      <label>Budget<select name="budget"><option value="">Pilih kisaran harga</option><option value="0-4000000">&lt; Rp 4 jt</option><option value="4000000-7000000">Rp 4–7 jt</option><option value="7000000-10000000">Rp 7–10 jt</option><option value="10000000-99999999">&gt; Rp 10 jt</option></select></label>
+      <label>Seri<select name="series"><option value="">Semua seri</option></select></label>
+      <label>Storage<select name="storage"><option value="">Semua storage</option></select></label>
+      <label>Grade<select name="grade"><option value="">Semua grade</option><option>A</option><option>B</option><option>C</option></select></label>
+      <button class="btn pri">Cari iPhone</button>
+    </form></div>
+</div></section>
+
+<section id="katalog" style="padding-top:20px"><div class="wrap">
+  <div class="head-row"><div><h2>iPhone Second Terbaru</h2><p class="muted" style="margin:0">Stok berubah, tanyakan ketersediaan lewat WhatsApp.</p></div>
+    <select id="sort" style="width:180px"><option value="new">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="bat">Baterai terbaik</option></select></div>
+  <div class="chips" id="seriesChips"></div>
+  <div class="grid4" id="grid"></div>
+  <p class="center"><button class="btn" id="resetFilter">Lihat semua unit</button></p>
+</div></section>
+
+<section class="alt"><div class="wrap"><h2>Apa arti grade kondisi?</h2><p class="muted">Biar tidak ada kejutan, setiap unit diberi grade yang jelas.</p><div class="grid3" id="grades"></div></div></section>
+
+<section><div class="wrap"><div class="panel flash">
+  <div><span class="badge">Flash sale</span><h2 id="fsName"></h2><p class="muted" id="fsUntil" style="margin:0"></p></div>
+  <div class="count"><div><b id="cd-d">00</b><small>Hari</small></div><div><b id="cd-h">00</b><small>Jam</small></div><div><b id="cd-m">00</b><small>Menit</small></div></div>
+  <a class="btn pri" id="fsBtn">Ambil Promo</a>
+</div></div></section>
+
+<section class="alt"><div class="wrap split">
+  <div><h2>Tukar tambah iPhone lama Anda</h2><p class="muted">Isi model dan kondisi, dapatkan estimasi, lalu lanjutkan ke WhatsApp untuk pengecekan.</p><a class="btn pri" href="tukar-tambah.html" style="margin-top:10px">Mulai Tukar Tambah</a></div>
+  <div class="panel"><div class="two">
+    <label>Model lama<select id="qtModel"><option value="">Pilih model</option></select></label>
+    <label>Kondisi<select id="qtCond"></select></label></div>
+    <p class="muted" style="margin:16px 0 0;font-size:12px">Estimasi</p><p class="big" id="qtOut">–</p></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>Simulasi cicilan</h2><p class="muted">Pilih harga, uang muka, dan tenor untuk melihat perkiraan cicilan per bulan.</p></div>
+  <div class="panel">
+    <div class="two"><label>Harga iPhone<input id="ciPrice" inputmode="numeric" placeholder="contoh: 8.200.000"></label><label>Uang muka<input id="ciDp" inputmode="numeric" placeholder="0"></label></div>
+    <div class="chips" id="tenors" style="margin:14px 0 8px"></div>
+    <p class="muted" style="margin:0;font-size:12px">Perkiraan cicilan</p><p class="big" id="ciOut">– / bulan</p>
+    <p class="muted" style="font-size:12px;margin:4px 0 0" id="ciNote"></p></div>
+</div></section>
+
+<section class="alt" id="cara"><div class="wrap"><h2>Cara belanja</h2><div class="steps" id="steps"></div></div></section>
+
+<section><div class="wrap"><h2>Kata pembeli</h2><div class="grid3" id="testi"></div></div></section>
+
+<section class="alt" id="faq"><div class="faq"><div class="wrap"><h2>Pertanyaan umum</h2><div id="faqList"></div></div></div></section>
+
+<section id="lokasi"><div class="wrap split">
+  <div><h2>Kunjungi toko kami</h2><p class="muted" id="addr"></p><a class="btn" id="dir" target="_blank" rel="noopener">Petunjuk Arah</a></div>
+  <div class="map" id="map">Embed Google Maps iPhone YKC</div>
+</div></section>
+
+<section class="cta"><div class="wrap"><h2>Cari iPhone yang pas? Tanya kami.</h2><a class="btn pri" id="ctaWa" style="margin-top:14px">Chat WhatsApp Sekarang</a></div></section>
+
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+"use strict";
+const s = C.store;
+$("#promo").textContent = "Promo: " + s.promo;
+$("#trust").innerHTML = [["Dicek sebelum dijual", s.checks], ["Garansi toko", s.warranty], ["Tukar tambah", "Estimasi cepat via form"], ["Kirim & COD", s.shipping]]
+  .map(([a, b]) => `<div><b>${a}</b><span>${esc(b)}</span></div>`).join("");
+$("#cats").innerHTML = C.categories.map(([a, b]) => `<a class="cat" href="#katalog"><b>${a}</b><span>${esc(b)}</span></a>`).join("");
+
+// katalog + filter
+const series = [...new Set(C.units.map((u) => u.series))].sort();
+const storages = [...new Set(C.units.map((u) => u.storage))].sort((a, b) => parseInt(a) - parseInt(b));
+series.forEach((x) => $("#finder [name=series]").add(new Option(x, x)));
+storages.forEach((x) => $("#finder [name=storage]").add(new Option(x, x)));
+let filt = {};
+function renderGrid() {
+  let list = C.units.filter((u) => (!filt.series || u.series === filt.series) && (!filt.storage || u.storage === filt.storage) && (!filt.grade || u.grade === filt.grade)
+    && (!filt.budget || (u.price >= +filt.budget.split("-")[0] && u.price <= +filt.budget.split("-")[1])));
+  const so = $("#sort").value;
+  if (so === "low") list.sort((a, b) => a.price - b.price);
+  if (so === "high") list.sort((a, b) => b.price - a.price);
+  if (so === "bat") list.sort((a, b) => b.battery - a.battery);
+  $("#grid").innerHTML = list.map(unitCard).join("") || `<p class="muted">Belum ada unit yang cocok. Tanyakan lewat WhatsApp, stok sering masuk.</p>`;
+  $("#seriesChips").innerHTML = ["Semua", ...series].map((x) => `<button class="chip ${(filt.series || "Semua") === x ? "on" : ""}" data-s="${x}">${x}</button>`).join("");
+}
+$("#seriesChips").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; filt = { ...filt, series: b.dataset.s === "Semua" ? "" : b.dataset.s }; renderGrid(); });
+$("#finder").addEventListener("submit", (e) => { e.preventDefault(); filt = Object.fromEntries(new FormData(e.target)); renderGrid(); location.hash = "katalog"; });
+$("#sort").onchange = renderGrid;
+$("#resetFilter").onclick = () => { filt = {}; $("#finder").reset(); renderGrid(); };
+renderGrid();
+
+$("#grades").innerHTML = Object.entries(C.grades).map(([g, t], i) => `<div class="gcard ${i === 0 ? "on" : ""}"><span class="badge">Grade ${g}</span><p>${esc(t)}</p></div>`).join("");
+
+// flash sale countdown
+$("#fsName").textContent = C.flashSale.name;
+$("#fsBtn").href = waLink(`Halo, saya mau ambil promo ${C.flashSale.name}.`);
+const until = C.flashSale.until ? Date.parse(C.flashSale.until) : null;
+$("#fsUntil").textContent = until ? `Berlaku sampai ${new Date(until).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}. Stok terbatas.` : "Berlaku sampai [TANGGAL]. Stok terbatas.";
+function tick() {
+  if (!until) return;
+  const ms = Math.max(until - Date.now(), 0), p = (n) => String(n).padStart(2, "0");
+  $("#cd-d").textContent = p(Math.floor(ms / 864e5)); $("#cd-h").textContent = p(Math.floor(ms / 36e5) % 24); $("#cd-m").textContent = p(Math.floor(ms / 6e4) % 60);
+}
+tick(); setInterval(tick, 30000);
+
+// tukar tambah cepat
+Object.keys(C.tradeIn).forEach((m) => $("#qtModel").add(new Option(m, m)));
+Object.keys(C.tradeInFactors.condition).forEach((c) => $("#qtCond").add(new Option(c, c)));
+const qt = () => { const v = tradeInEstimate({ model: $("#qtModel").value, condition: $("#qtCond").value, storage: "128GB", set: "Fullset" }); $("#qtOut").textContent = v ? "± " + rp(v) : "–"; };
+$("#qtModel").onchange = $("#qtCond").onchange = qt;
+
+// cicilan
+let tenor = 6;
+const num = (el) => Number(el.value.replace(/\D/g, "")) || 0;
+function ci() {
+  $("#tenors").innerHTML = C.installment.tenors.map((t) => `<button class="chip ${t === tenor ? "on" : ""}" data-t="${t}">${t} bulan</button>`).join("");
+  const m = monthly(num($("#ciPrice")), tenor, num($("#ciDp")));
+  $("#ciOut").textContent = m ? rp(m) + " / bulan" : "– / bulan";
+  $("#ciNote").textContent = `Asumsi bunga flat ${(C.installment.monthlyRate * 100).toFixed(2).replace(".", ",")}%/bulan. Angka final mengikuti leasing.`;
+}
+$("#tenors").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { tenor = +b.dataset.t; ci(); } });
+["#ciPrice", "#ciDp"].forEach((id) => $(id).addEventListener("input", (e) => { const n = num(e.target); e.target.value = n ? n.toLocaleString("id-ID") : ""; ci(); }));
+ci();
+
+$("#steps").innerHTML = [["Pilih unit", "Lihat katalog dan grade."], ["Chat WhatsApp", "Tanya stok dan minta video unit."], ["Bayar", s.payment + "."], ["Ambil / kirim", "Ambil di toko atau dikirim."]]
+  .map(([a, b], i) => `<div><div class="num">${i + 1}</div><b>${a}</b><span>${esc(b)}</span></div>`).join("");
+$("#testi").innerHTML = C.testimonials.map(([t, n, u]) => `<div class="gcard"><p style="margin:0">${esc(t)}</p><p style="margin:14px 0 0"><b>${esc(n)}</b><br><span class="muted" style="font-size:12px">${esc(u)}</span></p></div>`).join("");
+$("#faqList").innerHTML = C.faq.map(([q, a], i) => `<details ${i ? "" : "open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+$("#addr").innerHTML = `${esc(s.address)}<br>${esc(s.hours)}<br>WhatsApp ${s.whatsapp ? "+" + esc(s.whatsapp) : "[NOMOR]"}`;
+if (s.mapsLink) $("#dir").href = s.mapsLink; else $("#dir").removeAttribute("href");
+if (s.mapsEmbed) $("#map").innerHTML = `<iframe src="${esc(s.mapsEmbed)}" loading="lazy" title="Lokasi ${esc(s.name)}"></iframe>`;
+$("#ctaWa").href = waLink();
+</script>
+</body>
+</html>
